@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "med-triage-voice": {
+      "command": "python",
+      "args": [
+        "-m",
+        "mcp_server.server"
+      ],
+      "cwd": "C:\\Users\\15715\\PycharmProjects\\MacSolve Projects\\Med-Triage Voice (Multilingual Clinical Intake System)",
+      "env": {
+        "PYTHONPATH": "C:\\Users\\15715\\PycharmProjects\\MacSolve Projects\\Med-Triage Voice (Multilingual Clinical Intake System)"
+      }
+    }
+  }
+}

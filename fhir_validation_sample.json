@@ -1,0 +1,413 @@
+{
+  "resourceType": "Bundle",
+  "id": "2a77a3ec-b5c7-4099-be6f-83b4cc327ce4",
+  "meta": {
+    "lastUpdated": "2026-05-10T18:17:13Z",
+    "tag": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationValue",
+        "code": "SUBSETTED",
+        "display": "subsetted"
+      }
+    ]
+  },
+  "type": "collection",
+  "timestamp": "2026-05-10T18:17:13Z",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:5e99f68f-bfe1-4bd1-8428-c815bb973e88",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "5e99f68f-bfe1-4bd1-8428-c815bb973e88",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Patient"
+          ],
+          "lastUpdated": "2026-05-10T18:17:13Z"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Patient: Robert Smith</div>"
+        },
+        "name": [
+          {
+            "use": "official",
+            "text": "Robert Smith",
+            "family": "Smith",
+            "given": [
+              "Robert"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d551b0de-b6bd-4fa6-98ae-672736b9a967",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "d551b0de-b6bd-4fa6-98ae-672736b9a967",
+        "meta": {
+          "lastUpdated": "2026-05-10T18:17:13Z"
+        },
+        "status": "arrived",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "11429006",
+                "display": "Consultation"
+              }
+            ],
+            "text": "Clinical Intake via Voice Recording"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/5e99f68f-bfe1-4bd1-8428-c815bb973e88"
+        },
+        "period": {
+          "start": "2026-05-10T18:17:13Z"
+        },
+        "reasonCode": [
+          {
+            "text": "Automated voice-based clinical intake via Med-Triage Voice AI system"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:da268f44-b2a7-4419-850d-dc14a2379f48",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "da268f44-b2a7-4419-850d-dc14a2379f48",
+        "meta": {
+          "lastUpdated": "2026-05-10T18:17:13Z"
+        },
+        "status": "preliminary",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "exam",
+                "display": "Exam"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "11283-9",
+              "display": "Acuity assessment"
+            }
+          ],
+          "text": "AI-Assessed Triage Severity"
+        },
+        "subject": {
+          "reference": "Patient/5e99f68f-bfe1-4bd1-8428-c815bb973e88"
+        },
+        "encounter": {
+          "reference": "Encounter/d551b0de-b6bd-4fa6-98ae-672736b9a967"
+        },
+        "effectiveDateTime": "2026-05-10T18:17:13Z",
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "75540009",
+              "display": "High (qualifier value) / Critical"
+            }
+          ],
+          "text": "Critical"
+        },
+        "note": [
+          {
+            "text": "Severity assessment generated automatically by the Med-Triage Voice AI pipeline (faster-whisper + Google Gemini). Not a substitute for clinical evaluation."
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f5a49dda-db9e-4532-9b89-fb64f3d24633",
+      "resource": {
+        "resourceType": "ClinicalImpression",
+        "id": "f5a49dda-db9e-4532-9b89-fb64f3d24633",
+        "meta": {
+          "lastUpdated": "2026-05-10T18:17:13Z"
+        },
+        "status": "completed",
+        "description": "AI-generated triage recommendation from Med-Triage Voice",
+        "subject": {
+          "reference": "Patient/5e99f68f-bfe1-4bd1-8428-c815bb973e88"
+        },
+        "encounter": {
+          "reference": "Encounter/d551b0de-b6bd-4fa6-98ae-672736b9a967"
+        },
+        "date": "2026-05-10T18:17:13Z",
+        "summary": "Immediate medical evaluation is required due to the fall, head impact, shoulder injury, and current use of warfarin. Prioritize assessment for head trauma (concussion/hematoma), potential shoulder fracture/dislocation, and internal bleeding risk. Prepare for rapid diagnostic imaging.",
+        "note": [
+          {
+            "text": "This ClinicalImpression was generated automatically by the Med-Triage Voice system. It is intended as a decision-support aid for clinical staff and does not replace professional medical judgment."
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:119fce61-761c-4134-9df6-3ffe4226ae3f",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "119fce61-761c-4134-9df6-3ffe4226ae3f",
+        "meta": {
+          "lastUpdated": "2026-05-10T18:17:13Z"
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "unconfirmed",
+              "display": "Unconfirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "Fell down steps"
+        },
+        "subject": {
+          "reference": "Patient/5e99f68f-bfe1-4bd1-8428-c815bb973e88"
+        },
+        "encounter": {
+          "reference": "Encounter/d551b0de-b6bd-4fa6-98ae-672736b9a967"
+        },
+        "onsetString": "About an hour ago",
+        "recordedDate": "2026-05-10T18:17:13Z"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:1655d347-d3cb-4384-905a-919688d30328",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "1655d347-d3cb-4384-905a-919688d30328",
+        "meta": {
+          "lastUpdated": "2026-05-10T18:17:13Z"
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "unconfirmed",
+              "display": "Unconfirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "Landed hard on left shoulder"
+        },
+        "subject": {
+          "reference": "Patient/5e99f68f-bfe1-4bd1-8428-c815bb973e88"
+        },
+        "encounter": {
+          "reference": "Encounter/d551b0de-b6bd-4fa6-98ae-672736b9a967"
+        },
+        "onsetString": "About an hour ago",
+        "recordedDate": "2026-05-10T18:17:13Z"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:ce9d3c6b-9935-4d32-a1f5-a2b9b9afffc5",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "ce9d3c6b-9935-4d32-a1f5-a2b9b9afffc5",
+        "meta": {
+          "lastUpdated": "2026-05-10T18:17:13Z"
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "unconfirmed",
+              "display": "Unconfirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "Hit side of head"
+        },
+        "subject": {
+          "reference": "Patient/5e99f68f-bfe1-4bd1-8428-c815bb973e88"
+        },
+        "encounter": {
+          "reference": "Encounter/d551b0de-b6bd-4fa6-98ae-672736b9a967"
+        },
+        "onsetString": "About an hour ago",
+        "recordedDate": "2026-05-10T18:17:13Z"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e4c39954-730d-4fc1-9804-338647ead172",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "e4c39954-730d-4fc1-9804-338647ead172",
+        "meta": {
+          "lastUpdated": "2026-05-10T18:17:13Z"
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "unconfirmed",
+              "display": "Unconfirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "Left shoulder throbbing"
+        },
+        "subject": {
+          "reference": "Patient/5e99f68f-bfe1-4bd1-8428-c815bb973e88"
+        },
+        "encounter": {
+          "reference": "Encounter/d551b0de-b6bd-4fa6-98ae-672736b9a967"
+        },
+        "onsetString": "About an hour ago",
+        "recordedDate": "2026-05-10T18:17:13Z"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:603f5e7a-eadf-41f6-8627-c44b2960d16e",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "603f5e7a-eadf-41f6-8627-c44b2960d16e",
+        "meta": {
+          "lastUpdated": "2026-05-10T18:17:13Z"
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "unconfirmed",
+              "display": "Unconfirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "Inability to lift left arm above chest"
+        },
+        "subject": {
+          "reference": "Patient/5e99f68f-bfe1-4bd1-8428-c815bb973e88"
+        },
+        "encounter": {
+          "reference": "Encounter/d551b0de-b6bd-4fa6-98ae-672736b9a967"
+        },
+        "onsetString": "About an hour ago",
+        "recordedDate": "2026-05-10T18:17:13Z"
+      }
+    }
+  ]
+}
